@@ -1,146 +1,289 @@
-iata,airline,seasonal,charter
-ATH,Aegean,False,False
-BEG,Air Serbia,False,False
-RIX,airBaltic,False,False
-HFA,airHaifa,True,False
-TLV,Arkia,False,False
-VIE,Austrian,False,False
-DOH,BH Air,True,True
-TLV,Bluebird Airways,True,False
-LHR,British Airways,False,False
-AMS,Bulgaria Air,False,False
-ATH,Bulgaria Air,False,False
-BER,Bulgaria Air,False,False
-BRU,Bulgaria Air,False,False
-BOJ,Bulgaria Air,False,False
-FRA,Bulgaria Air,False,False
-LHR,Bulgaria Air,False,False
-MAD,Bulgaria Air,False,False
-MXP,Bulgaria Air,False,False
-CDG,Bulgaria Air,False,False
-PRG,Bulgaria Air,False,False
-FCO,Bulgaria Air,False,False
-TLV,Bulgaria Air,False,False
-VAR,Bulgaria Air,False,False
-ZRH,Bulgaria Air,False,False
-BCN,Bulgaria Air,True,False
-HER,Bulgaria Air,True,False
-LIS,Bulgaria Air,True,False
-PMI,Bulgaria Air,True,False
-CAI,Bulgaria Air,True,False
-CDG,easyJet,False,False
-LGW,easyJet,True,False
-MAN,easyJet,True,False
-TLV,El Al,False,False
-DXB,flydubai,False,False
-TLV,Flyyo,True,True
-BKK,GullivAir,True,False
-MLE,GullivAir,True,False
-HKT,GullivAir,True,False
-EVN,GullivAir,True,False
-TLV,Israir,False,False
-WAW,LOT,False,False
-FRA,Lufthansa,False,False
-MUC,Lufthansa,False,False
-HEL,Norwegian,True,False
-OSL,Norwegian,True,False
-AYT,Pegasus,False,False
-SAW,Pegasus,False,False
-ALC,Ryanair,False,False
-AMM,Ryanair,False,False
-BCN,Ryanair,False,False
-BRI,Ryanair,False,False
-BVA,Ryanair,False,False
-BGY,Ryanair,False,False
-BER,Ryanair,False,False
-BHX,Ryanair,False,False
-BLQ,Ryanair,False,False
-BRS,Ryanair,False,False
-BUD,Ryanair,False,False
-CTA,Ryanair,False,False
-CRL,Ryanair,False,False
-CGN,Ryanair,False,False
-CPH,Ryanair,False,False
-DUB,Ryanair,False,False
-EDI,Ryanair,False,False
-EIN,Ryanair,False,False
-HHN,Ryanair,False,False
-FKB,Ryanair,False,False
-KRK,Ryanair,False,False
-SUF,Ryanair,False,False
-LPL,Ryanair,False,False
-STN,Ryanair,False,False
-MAD,Ryanair,False,False
-AGP,Ryanair,False,False
-MLA,Ryanair,False,False
-FMM,Ryanair,False,False
-NAP,Ryanair,False,False
-NUE,Ryanair,False,False
-PMO,Ryanair,False,False
-PMI,Ryanair,False,False
-PFO,Ryanair,False,False
-PSA,Ryanair,False,False
-CIA,Ryanair,False,False
-TRN,Ryanair,False,False
-VLC,Ryanair,False,False
-VIE,Ryanair,False,False
-WMI,Ryanair,False,False
-WRO,Ryanair,False,False
-CHQ,Ryanair,True,False
-CFU,Ryanair,True,False
-RHO,Ryanair,True,False
-JSI,Ryanair,True,False
-ZAD,Ryanair,True,False
-ATH,Sky Express,False,False
-AYT,SunExpress,True,False
-ADB,SunExpress,True,False
-ZRH,Swiss,False,False
-OTP,TAROM,False,False
-ORY,Transavia,False,False
-BHX,TUI Airways,True,False
-LGW,TUI Airways,True,False
-MAN,TUI Airways,True,False
-NCL,TUI Airways,True,False
-DUB,TUI Airways,True,True
-IST,Turkish Airlines,False,False
-AUH,Wizz Air,False,False
-BCN,Wizz Air,False,False
-BRI,Wizz Air,False,False
-BSL,Wizz Air,False,False
-BVA,Wizz Air,False,False
-BGY,Wizz Air,False,False
-BER,Wizz Air,False,False
-BUD,Wizz Air,False,False
-CRL,Wizz Air,False,False
-RMO,Wizz Air,False,False
-DTM,Wizz Air,False,False
-EIN,Wizz Air,False,False
-HAM,Wizz Air,False,False
-KRK,Wizz Air,False,False
-LCA,Wizz Air,False,False
-LTN,Wizz Air,False,False
-LYS,Wizz Air,False,False
-MAD,Wizz Air,False,False
-AGP,Wizz Air,False,False
-FMM,Wizz Air,False,False
-NAP,Wizz Air,False,False
-NCE,Wizz Air,False,False
-PMO,Wizz Air,False,False
-PRG,Wizz Air,False,False
-FCO,Wizz Air,False,False
-SSH,Wizz Air,False,False
-STR,Wizz Air,False,False
-TLV,Wizz Air,False,False
-TRN,Wizz Air,False,False
-VLC,Wizz Air,False,False
-WAW,Wizz Air,False,False
-AHO,Wizz Air,True,False
-CFU,Wizz Air,True,False
-HRG,Wizz Air,True,False
-SUF,Wizz Air,True,False
-RAK,Wizz Air,True,False
-PMI,Wizz Air,True,False
-RHO,Wizz Air,True,False
-RMI,Wizz Air,True,False
-SDR,Wizz Air,True,False
-TIA,Wizz Air,True,False
+origin,iata,airline,seasonal,charter
+SOF,ATH,Aegean,False,False
+SOF,BEG,Air Serbia,False,False
+SOF,RIX,airBaltic,False,False
+SOF,HFA,airHaifa,True,False
+SOF,TLV,Arkia,False,False
+SOF,VIE,Austrian,False,False
+SOF,DOH,BH Air,True,True
+SOF,TLV,Bluebird Airways,True,False
+SOF,LHR,British Airways,False,False
+SOF,AMS,Bulgaria Air,False,False
+SOF,ATH,Bulgaria Air,False,False
+SOF,BER,Bulgaria Air,False,False
+SOF,BRU,Bulgaria Air,False,False
+SOF,BOJ,Bulgaria Air,False,False
+SOF,FRA,Bulgaria Air,False,False
+SOF,LHR,Bulgaria Air,False,False
+SOF,MAD,Bulgaria Air,False,False
+SOF,MXP,Bulgaria Air,False,False
+SOF,CDG,Bulgaria Air,False,False
+SOF,PRG,Bulgaria Air,False,False
+SOF,FCO,Bulgaria Air,False,False
+SOF,TLV,Bulgaria Air,False,False
+SOF,VAR,Bulgaria Air,False,False
+SOF,ZRH,Bulgaria Air,False,False
+SOF,BCN,Bulgaria Air,True,False
+SOF,HER,Bulgaria Air,True,False
+SOF,LIS,Bulgaria Air,True,False
+SOF,PMI,Bulgaria Air,True,False
+SOF,CAI,Bulgaria Air,True,False
+SOF,CDG,easyJet,False,False
+SOF,LGW,easyJet,True,False
+SOF,MAN,easyJet,True,False
+SOF,TLV,El Al,False,False
+SOF,DXB,flydubai,False,False
+SOF,TLV,Flyyo,True,True
+SOF,BKK,GullivAir,True,False
+SOF,MLE,GullivAir,True,False
+SOF,HKT,GullivAir,True,False
+SOF,EVN,GullivAir,True,False
+SOF,TLV,Israir,False,False
+SOF,WAW,LOT,False,False
+SOF,FRA,Lufthansa,False,False
+SOF,MUC,Lufthansa,False,False
+SOF,HEL,Norwegian,True,False
+SOF,OSL,Norwegian,True,False
+SOF,AYT,Pegasus,False,False
+SOF,SAW,Pegasus,False,False
+SOF,ALC,Ryanair,False,False
+SOF,AMM,Ryanair,False,False
+SOF,BCN,Ryanair,False,False
+SOF,BRI,Ryanair,False,False
+SOF,BVA,Ryanair,False,False
+SOF,BGY,Ryanair,False,False
+SOF,BER,Ryanair,False,False
+SOF,BHX,Ryanair,False,False
+SOF,BLQ,Ryanair,False,False
+SOF,BRS,Ryanair,False,False
+SOF,BUD,Ryanair,False,False
+SOF,CTA,Ryanair,False,False
+SOF,CRL,Ryanair,False,False
+SOF,CGN,Ryanair,False,False
+SOF,CPH,Ryanair,False,False
+SOF,DUB,Ryanair,False,False
+SOF,EDI,Ryanair,False,False
+SOF,EIN,Ryanair,False,False
+SOF,HHN,Ryanair,False,False
+SOF,FKB,Ryanair,False,False
+SOF,KRK,Ryanair,False,False
+SOF,SUF,Ryanair,False,False
+SOF,LPL,Ryanair,False,False
+SOF,STN,Ryanair,False,False
+SOF,MAD,Ryanair,False,False
+SOF,AGP,Ryanair,False,False
+SOF,MLA,Ryanair,False,False
+SOF,FMM,Ryanair,False,False
+SOF,NAP,Ryanair,False,False
+SOF,NUE,Ryanair,False,False
+SOF,PMO,Ryanair,False,False
+SOF,PMI,Ryanair,False,False
+SOF,PFO,Ryanair,False,False
+SOF,PSA,Ryanair,False,False
+SOF,CIA,Ryanair,False,False
+SOF,TRN,Ryanair,False,False
+SOF,VLC,Ryanair,False,False
+SOF,VIE,Ryanair,False,False
+SOF,WMI,Ryanair,False,False
+SOF,WRO,Ryanair,False,False
+SOF,CHQ,Ryanair,True,False
+SOF,CFU,Ryanair,True,False
+SOF,RHO,Ryanair,True,False
+SOF,JSI,Ryanair,True,False
+SOF,ZAD,Ryanair,True,False
+SOF,ATH,Sky Express,False,False
+SOF,AYT,SunExpress,True,False
+SOF,ADB,SunExpress,True,False
+SOF,ZRH,Swiss,False,False
+SOF,OTP,TAROM,False,False
+SOF,ORY,Transavia,False,False
+SOF,BHX,TUI Airways,True,False
+SOF,LGW,TUI Airways,True,False
+SOF,MAN,TUI Airways,True,False
+SOF,NCL,TUI Airways,True,False
+SOF,DUB,TUI Airways,True,True
+SOF,IST,Turkish Airlines,False,False
+SOF,AUH,Wizz Air,False,False
+SOF,BCN,Wizz Air,False,False
+SOF,BRI,Wizz Air,False,False
+SOF,BSL,Wizz Air,False,False
+SOF,BVA,Wizz Air,False,False
+SOF,BGY,Wizz Air,False,False
+SOF,BER,Wizz Air,False,False
+SOF,BUD,Wizz Air,False,False
+SOF,CRL,Wizz Air,False,False
+SOF,RMO,Wizz Air,False,False
+SOF,DTM,Wizz Air,False,False
+SOF,EIN,Wizz Air,False,False
+SOF,HAM,Wizz Air,False,False
+SOF,KRK,Wizz Air,False,False
+SOF,LCA,Wizz Air,False,False
+SOF,LTN,Wizz Air,False,False
+SOF,LYS,Wizz Air,False,False
+SOF,MAD,Wizz Air,False,False
+SOF,AGP,Wizz Air,False,False
+SOF,FMM,Wizz Air,False,False
+SOF,NAP,Wizz Air,False,False
+SOF,NCE,Wizz Air,False,False
+SOF,PMO,Wizz Air,False,False
+SOF,PRG,Wizz Air,False,False
+SOF,FCO,Wizz Air,False,False
+SOF,SSH,Wizz Air,False,False
+SOF,STR,Wizz Air,False,False
+SOF,TLV,Wizz Air,False,False
+SOF,TRN,Wizz Air,False,False
+SOF,VLC,Wizz Air,False,False
+SOF,WAW,Wizz Air,False,False
+SOF,AHO,Wizz Air,True,False
+SOF,CFU,Wizz Air,True,False
+SOF,HRG,Wizz Air,True,False
+SOF,SUF,Wizz Air,True,False
+SOF,RAK,Wizz Air,True,False
+SOF,PMI,Wizz Air,True,False
+SOF,RHO,Wizz Air,True,False
+SOF,RMI,Wizz Air,True,False
+SOF,SDR,Wizz Air,True,False
+SOF,TIA,Wizz Air,True,False
+BOJ,DUB,Aer Lingus,True,False
+BOJ,RIX,airBaltic,True,False
+BOJ,TLL,airBaltic,True,False
+BOJ,VIE,Austrian,True,False
+BOJ,VNO,Avion Express,True,True
+BOJ,TLV,Bluebird Airways,True,False
+BOJ,AMS,Corendon Dutch Airlines,True,False
+BOJ,BRU,Corendon Dutch Airlines,True,False
+BOJ,MST,Corendon Dutch Airlines,True,False
+BOJ,FRA,Discover Airlines,True,False
+BOJ,MUC,Discover Airlines,True,False
+BOJ,BER,easyJet,True,False
+BOJ,LGW,easyJet,True,False
+BOJ,MAN,easyJet,True,False
+BOJ,CGN,Electra Airways,True,True
+BOJ,ERF,Electra Airways,True,True
+BOJ,STR,Electra Airways,True,True
+BOJ,CGN,Eurowings,True,False
+BOJ,DUS,Eurowings,True,False
+BOJ,HAM,Eurowings,True,False
+BOJ,SZG,Eurowings,True,False
+BOJ,STR,Eurowings,True,False
+BOJ,HEL,Finnair,True,True
+BOJ,VNO,GetJet Airlines,True,True
+BOJ,MAD,Iberojet,True,True
+BOJ,BHX,Jet2.com,True,False
+BOJ,BRS,Jet2.com,True,False
+BOJ,EMA,Jet2.com,True,False
+BOJ,EDI,Jet2.com,True,False
+BOJ,GLA,Jet2.com,True,False
+BOJ,LBA,Jet2.com,True,False
+BOJ,LPL,Jet2.com,True,False
+BOJ,LGW,Jet2.com,True,False
+BOJ,STN,Jet2.com,True,False
+BOJ,MAN,Jet2.com,True,False
+BOJ,NCL,Jet2.com,True,False
+BOJ,UME,Jet Time,True,True
+BOJ,LUX,Luxair,True,False
+BOJ,CPH,Norwegian,True,False
+BOJ,HEL,Norwegian,True,False
+BOJ,OSL,Norwegian,True,False
+BOJ,RIX,Norwegian,True,False
+BOJ,ARN,Norwegian,True,False
+BOJ,BTS,Ryanair,True,False
+BOJ,BUD,Ryanair,True,False
+BOJ,FCO,Ryanair,True,False
+BOJ,DUB,Ryanair,True,False
+BOJ,GDN,Ryanair,True,False
+BOJ,KUN,Ryanair,True,False
+BOJ,KRK,Ryanair,True,False
+BOJ,LTN,Ryanair,True,False
+BOJ,POZ,Ryanair,True,False
+BOJ,VIE,Ryanair,True,False
+BOJ,WMI,Ryanair,True,False
+BOJ,TRD,Scandinavian Airlines,True,True
+BOJ,BTS,Smartwings,True,False
+BOJ,BRQ,Smartwings,True,False
+BOJ,KSC,Smartwings,True,False
+BOJ,OSR,Smartwings,True,False
+BOJ,PRG,Smartwings,True,False
+BOJ,JCL,Smartwings,True,True
+BOJ,GDN,Smartwings,True,True
+BOJ,KTW,Smartwings,True,True
+BOJ,ORY,Transavia,True,False
+BOJ,BHX,TUI Airways,True,False
+BOJ,CWL,TUI Airways,True,False
+BOJ,MAN,TUI Airways,True,False
+BOJ,NCL,TUI Airways,True,False
+BOJ,BRU,TUI fly Belgium,True,False
+BOJ,HAJ,TUI fly Deutschland,True,False
+BOJ,AMS,TUI fly Netherlands,True,False
+BOJ,GOT,TUI fly Nordic,True,True
+BOJ,LIL,Volotea,True,False
+BOJ,LTN,Wizz Air,True,False
+BOJ,SOF,Bulgaria Air,False,False
+VAR,BEG,Air Serbia,True,False
+VAR,VIE,Austrian,False,False
+VAR,SOF,Bulgaria Air,False,False
+VAR,FRA,Bulgaria Air,True,False
+VAR,CDG,Bulgaria Air,True,False
+VAR,PRG,Bulgaria Air,True,False
+VAR,FRA,Discover Airlines,False,False
+VAR,MUC,Discover Airlines,True,False
+VAR,ZRH,Edelweiss Air,True,False
+VAR,CGN,Electra Airways,True,False
+VAR,STR,Electra Airways,True,False
+VAR,CGN,Eurowings,True,False
+VAR,DUS,Eurowings,True,False
+VAR,HAM,Eurowings,True,False
+VAR,STR,Eurowings,True,False
+VAR,HAJ,Fly Lili,True,True
+VAR,VNO,GetJet Airlines,True,True
+VAR,TLV,Israir,False,False
+VAR,WAW,LOT,True,True
+VAR,LUX,Luxair,True,False
+VAR,OSL,Norwegian,True,False
+VAR,KTW,Ryanair,True,False
+VAR,KRK,Ryanair,True,False
+VAR,CPH,Scandinavian Airlines,True,False
+VAR,BRQ,Smartwings,True,False
+VAR,OSR,Smartwings,True,False
+VAR,PRG,Smartwings,True,False
+VAR,KLV,Smartwings,True,True
+VAR,BGO,Sunclass Airlines,True,True
+VAR,HEL,Sunclass Airlines,True,True
+VAR,BRE,Sundair,True,False
+VAR,TLV,Sundor,True,False
+VAR,ORY,Transavia,True,False
+VAR,BRU,TUI fly Belgium,True,False
+VAR,HAJ,TUI fly Deutschland,True,False
+VAR,IST,Turkish Airlines,False,False
+VAR,LIL,Volotea,True,False
+VAR,NTE,Volotea,True,False
+VAR,BSL,Wizz Air,False,False
+VAR,BER,Wizz Air,False,False
+VAR,BTS,Wizz Air,False,False
+VAR,CRL,Wizz Air,False,False
+VAR,DTM,Wizz Air,False,False
+VAR,EIN,Wizz Air,False,False
+VAR,HHN,Wizz Air,False,False
+VAR,HAM,Wizz Air,False,False
+VAR,LTN,Wizz Air,False,False
+VAR,FMM,Wizz Air,False,False
+VAR,BGY,Wizz Air,False,False
+VAR,ATH,Wizz Air,True,False
+VAR,BCN,Wizz Air,True,False
+VAR,BUD,Wizz Air,True,False
+VAR,DEB,Wizz Air,True,False
+VAR,GDN,Wizz Air,True,False
+VAR,KTW,Wizz Air,True,False
+VAR,NUE,Wizz Air,True,False
+VAR,BVA,Wizz Air,True,False
+VAR,FCO,Wizz Air,True,False
+VAR,TLV,Wizz Air,True,False
+VAR,WMI,Wizz Air,True,False
+VAR,WRO,Wizz Air,True,False
+PDV,TLV,Israir,True,True
+PDV,BFS,Jet2.com,True,True
+PDV,STN,Ryanair,False,False
+PDV,MXP,Ryanair,False,False
+PDV,BHX,Ryanair,True,False
+PDV,MAN,Ryanair,True,False
+PDV,LTN,Wizz Air,False,False

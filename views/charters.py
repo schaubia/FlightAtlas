@@ -3,9 +3,11 @@ from __future__ import annotations
 
 import streamlit as st
 
-from common import REGIONS, SOURCES, UNKNOWN, build, route_map, route_table
+from common import ORIGINS, REGIONS, SOURCES, UNKNOWN, build, origin, route_map, route_table
 
 R, links = build("charter")
+SCHED, _ = build("scheduled")
+ORG_NAME = ORIGINS[origin()]["name"]
 
 st.sidebar.header("Филтри")
 reg_pick = st.sidebar.multiselect("Регион", list(REGIONS.values()), default=list(REGIONS.values()), key="reg_ch")
@@ -19,7 +21,7 @@ if kinds == "Само с известен превозвач":
 elif kinds == "Само неуточнени":
     f = f[~f["iata"].isin(known)]
 
-st.title("🏝️ Чартърни полети от София")
+st.title(f"🏝️ Чартърни полети от {ORG_NAME}")
 st.caption(
     "Чартъри на туроператори и линии, за които разписанието не посочва авиокомпания (най-често ваканционни чартъри). "
     "Обикновено са сезонни, билетите често се продават само в пакет с хотел и не се появяват в Google Flights."
@@ -31,5 +33,9 @@ c3.metric("С известен превозвач", int(f["iata"].isin(known).su
 
 route_map(f)
 route_table(f, key="q_ch")
-st.info("Тел Авив и Дъблин имат и редовни полети. Тук са показани само чартърните им превозвачи; "
-        "редовните са на основната страница.")
+both = sorted(set(f["city"]) & set(SCHED.loc[SCHED["iata"].isin(f["iata"]), "city"]))
+if both:
+    st.info(f"{', '.join(both)} имат и редовни полети. Тук са показани само чартърните им превозвачи; "
+            "редовните са на основната страница.")
+elif R.empty:
+    st.info(f"За {ORG_NAME} няма чартъри в данните.")

@@ -1,4 +1,4 @@
-"""Търсене и съхранение на цени за директни полети от София.
+"""Търсене и съхранение на цени за директни полети от българските летища.
 
 Цените идват от Google Flights чрез библиотеката fast-flights.
 Всеки резултат се записва в локална SQLite база (data/prices.db),
@@ -20,6 +20,7 @@ SCHEMA = """
 CREATE TABLE IF NOT EXISTS prices (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     searched_at TEXT NOT NULL,   -- кога е направено търсенето (ISO)
+    origin TEXT DEFAULT 'SOF',   -- летище на тръгване
     flight_date TEXT NOT NULL,   -- дата на полета (YYYY-MM-DD)
     iata TEXT NOT NULL,          -- код на дестинацията
     airline TEXT,
@@ -40,6 +41,10 @@ def connect(path: Path = DB_PATH) -> sqlite3.Connection:
     path.parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(path)
     con.executescript(SCHEMA)
+    cols = {r[1] for r in con.execute("PRAGMA table_info(prices)")}
+    if "origin" not in cols:  # база от по-стара версия: всичко в нея е от София
+        con.execute("ALTER TABLE prices ADD COLUMN origin TEXT DEFAULT 'SOF'")
+        con.commit()
     return con
 
 
@@ -69,12 +74,12 @@ def parse_price(text: str) -> tuple[float | None, str | None]:
         return None, cur
 
 
-def search_route(iata: str, flight_date: date, adults: int = 1) -> list[dict]:
-    """Търси само директни полети SOF -> iata за дадена дата (еднопосочно)."""
+def search_route(origin: str, iata: str, flight_date: date, adults: int = 1) -> list[dict]:
+    """Търси само директни полети origin -> iata за дадена дата (еднопосочно)."""
     from fast_flights import FlightData, Passengers, get_flights  # lazy import
 
     kwargs = dict(
-        flight_data=[FlightData(date=flight_date.isoformat(), from_airport="SOF", to_airport=iata)],
+        flight_data=[FlightData(date=flight_date.isoformat(), from_airport=origin, to_airport=iata)],
         trip="one-way",
         seat="economy",
         passengers=Passengers(adults=adults),
@@ -95,7 +100,7 @@ def search_route(iata: str, flight_date: date, adults: int = 1) -> list[dict]:
         if price is None:
             continue
         rows.append(
-            dict(searched_at=now, flight_date=flight_date.isoformat(), iata=iata, airline=f.name,
+            dict(searched_at=now, origin=origin, flight_date=flight_date.isoformat(), iata=iata, airline=f.name,
                  price=price, currency=cur, departure=f.departure, arrival=f.arrival,
                  duration=f.duration, stops=0)
         )
@@ -110,12 +115,12 @@ def save(rows: list[dict], con: sqlite3.Connection) -> int:
     return len(rows)
 
 
-def scan(pairs: list[tuple[str, date]], con: sqlite3.Connection, pause_s: float = 3.0, on_step=None) -> dict:
-    """Обхожда списък (дестинация, дата). Пауза между заявките, за да не ни блокират."""
+def scan(origin: str, pairs: list[tuple[str, date]], con: sqlite3.Connection, pause_s: float = 3.0, on_step=None) -> dict:
+    """Обхожда списък (дестинация, дата) от едно летище. Пауза между заявките, за да не ни блокират."""
     stats = {"ok": 0, "empty": 0, "errors": [], "saved": 0}
     for i, (iata, d) in enumerate(pairs):
         try:
-            rows = search_route(iata, d)
+            rows = search_route(origin, iata, d)
             stats["saved"] += save(rows, con)
             stats["ok" if rows else "empty"] += 1
         except Exception as e:  # мрежа, промяна в Google и т.н.
@@ -138,7 +143,7 @@ def load(con: sqlite3.Connection) -> pd.DataFrame:
 
 def import_csv(file, con: sqlite3.Connection) -> int:
     """Внос на собствени цени. Задължителни колони: flight_date, iata, price.
-    По избор: airline, currency, searched_at."""
+    По избор: origin (по подразбиране SOF), airline, currency, searched_at."""
     df = pd.read_csv(file)
     need = {"flight_date", "iata", "price"}
     missing = need - set(df.columns)
@@ -147,6 +152,7 @@ def import_csv(file, con: sqlite3.Connection) -> int:
     df["iata"] = df["iata"].str.upper().str.strip()
     df["searched_at"] = df.get("searched_at", datetime.now().isoformat(timespec="seconds"))
     df["stops"] = 0
-    keep = ["searched_at", "flight_date", "iata", "airline", "price", "currency", "stops"]
+    df["origin"] = df["origin"].str.upper().str.strip() if "origin" in df else "SOF"
+    keep = ["searched_at", "origin", "flight_date", "iata", "airline", "price", "currency", "stops"]
     df = df[[c for c in keep if c in df.columns]]
     return save(df.to_dict("records"), con)

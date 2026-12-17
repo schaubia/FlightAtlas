@@ -8,10 +8,12 @@ import pandas as pd
 import streamlit as st
 
 import prices
-from common import REGIONS, SOURCES, load_raw, build, route_map, route_table
+from common import ORIGINS, REGIONS, SOURCES, build, load_raw, origin, route_map, route_table
 
 WEEKDAYS = ["Пон", "Вто", "Сря", "Чет", "Пет", "Съб", "Нед"]
 
+ORG = origin()
+ORG_NAME = ORIGINS[ORG]["name"]
 routes, _ = load_raw()
 R, links = build("scheduled")
 
@@ -29,7 +31,7 @@ if not show_seasonal:
 st.sidebar.caption(SOURCES)
 
 # ---------- заглавие ----------
-st.title("✈️ Директни полети от София")
+st.title(f"✈️ Директни полети от {ORG_NAME}")
 st.caption("Редовни линии на авиокомпаниите. Чартърите са на отделната страница „Чартъри“.")
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Дестинации", len(f))
@@ -61,7 +63,7 @@ with tab_air:
         long["type"] = long["type"].map({"year_round": "Целогодишни", "seasonal": "Сезонни"})
         chart = (alt.Chart(long).mark_bar()
                  .encode(y=alt.Y("airline:N", sort=per["airline"].tolist(), title=None),
-                         x=alt.X("n:Q", title="Брой дестинации от София"),
+                         x=alt.X("n:Q", title=f"Брой дестинации от {ORG_NAME}"),
                          color=alt.Color("type:N", title=None, scale=alt.Scale(range=["#ff7a59", "#ffc2ad"])),
                          tooltip=["airline", "type", "n"])
                  .properties(height=max(300, 22 * len(per))))
@@ -89,7 +91,7 @@ con = prices.connect()
 with tab_search:
     st.markdown(
         "Цените се взимат на живо от **Google Flights** (библиотека `fast-flights`), само за **директни** "
-        "еднопосочни полети от София, 1 възрастен, икономична класа. Всеки резултат се пази в `data/prices.db`, "
+        f"еднопосочни полети от {ORG_NAME}, 1 възрастен, икономична класа. Всеки резултат се пази в `data/prices.db`, "
         "така че колкото повече търсиш, толкова по-богата става статистиката."
     )
     opts = f.sort_values("city").apply(lambda r: f"{r['city']} ({r['iata']})", axis=1).tolist()
@@ -111,7 +113,7 @@ with tab_search:
 
     if st.button("🔎 Търси цени", type="primary", disabled=not pairs):
         bar = st.progress(0.0, text="Започвам…")
-        res = prices.scan(pairs, con, pause_s=pause,
+        res = prices.scan(ORG, pairs, con, pause_s=pause,
                           on_step=lambda i, n, x, y: bar.progress(i / n, text=f"{i}/{n} · {x} · {y:%d.%m}"))
         bar.empty()
         st.success(f"Готово: записани {res['saved']} полета; {res['ok']} търсения с резултат, {res['empty']} без директен полет.")
@@ -131,8 +133,10 @@ with tab_search:
 # ---------- 4. Статистика ----------
 with tab_stats:
     P = prices.load(con)
+    if not P.empty:
+        P = P[P["origin"].fillna("SOF") == ORG]
     if P.empty:
-        st.info("Още няма събрани цени. Пусни търсене в раздела „Търсене на цени“ или внеси CSV.")
+        st.info(f"Още няма събрани цени от {ORG_NAME}. Пусни търсене в раздела „Търсене на цени“ или внеси CSV.")
     else:
         P = P.merge(routes[["iata", "city", "country", "region", "distance_km"]], on="iata", how="left")
         P = P[P["iata"].isin(f["iata"])]

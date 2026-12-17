@@ -1,6 +1,7 @@
 """Общи данни и карта за двете страници (редовни линии и чартъри)."""
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
 import pandas as pd
@@ -8,20 +9,45 @@ import pydeck as pdk
 import streamlit as st
 
 DATA = Path(__file__).parent / "data"
-SOF = {"lat": 42.695, "lon": 23.406}
+ORIGINS = {
+    "SOF": {"name": "София", "lat": 42.695, "lon": 23.406},
+    "BOJ": {"name": "Бургас", "lat": 42.570, "lon": 27.515},
+    "VAR": {"name": "Варна", "lat": 43.232, "lon": 27.825},
+    "PDV": {"name": "Пловдив", "lat": 42.068, "lon": 24.851},
+}
 REGIONS = {"eu": "Европа", "me": "Турция и Близкия изток", "af": "Африка", "as": "Азия"}
 REGION_RGB = {"eu": [255, 122, 89], "me": [79, 209, 197], "af": [255, 216, 74], "as": [180, 140, 255]}
 UNKNOWN = "Неуточнен превозвач"
-SOURCES = ("Маршрути и авиокомпании: разписание на летище София (AeroCorner, 11.10.2026) "
-           "и таблицата „Airlines and destinations“ в Wikipedia (12.2026). Честотите са седмични, по разписанието от октомври.")
+SOURCES = ("Маршрути и авиокомпании: таблиците „Airlines and destinations“ в Wikipedia (10–12.2026); "
+           "за София и разписанието на летището (AeroCorner, 11.10.2026). Седмични честоти има само за София.")
+
+
+def origin() -> str:
+    """Избраното летище за тръгване (избира се в страничната лента, в app.py)."""
+    return st.session_state.get("origin", "SOF")
+
+
+def km(lat1, lon1, lat2, lon2) -> int:
+    p1, l1, p2, l2 = map(math.radians, (lat1, lon1, lat2, lon2))
+    h = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin((l2 - l1) / 2) ** 2
+    return round(6371 * 2 * math.asin(math.sqrt(h)))
 
 
 @st.cache_data
-def load_raw() -> tuple[pd.DataFrame, pd.DataFrame]:
-    routes = pd.read_csv(DATA / "routes.csv")
-    links = pd.read_csv(DATA / "route_airlines.csv")
-    routes["region_name"] = routes["region"].map(REGIONS)
-    return routes, links
+def load_all() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    airports = pd.read_csv(DATA / "airports.csv")
+    airports["region_name"] = airports["region"].map(REGIONS)
+    return airports, pd.read_csv(DATA / "routes.csv"), pd.read_csv(DATA / "route_airlines.csv")
+
+
+def load_raw(org: str | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Маршрутите (с координати и разстояние) и връзките с авиокомпаниите за едно летище."""
+    org = org or origin()
+    airports, routes, links = load_all()
+    o = ORIGINS[org]
+    r = routes[routes["origin"] == org].merge(airports, on="iata")
+    r["distance_km"] = [km(o["lat"], o["lon"], a, b) for a, b in zip(r["lat"], r["lon"])]
+    return r.drop(columns="origin"), links[links["origin"] == org].drop(columns="origin")
 
 
 def build(kind: str) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -47,7 +73,8 @@ def build(kind: str) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 def route_map(f: pd.DataFrame, extra_tooltip: str = "") -> None:
     m = f.copy()
-    m["src_lon"], m["src_lat"] = SOF["lon"], SOF["lat"]
+    o = ORIGINS[origin()]
+    m["src_lon"], m["src_lat"] = o["lon"], o["lat"]
     m["color"] = m["region"].map(REGION_RGB)
     w = m["weekly_flights"].fillna(1) ** 0.5
     m["width"] = 1 + w * 0.6
@@ -59,13 +86,13 @@ def route_map(f: pd.DataFrame, extra_tooltip: str = "") -> None:
                      great_circle=True, pickable=True, auto_highlight=True)
     dots = pdk.Layer("ScatterplotLayer", m, get_position=["lon", "lat"], get_fill_color="color",
                      get_radius="radius", radius_min_pixels=3, radius_max_pixels=12, pickable=True, auto_highlight=True)
-    hub = pdk.Layer("ScatterplotLayer", pd.DataFrame([SOF]), get_position=["lon", "lat"],
+    hub = pdk.Layer("ScatterplotLayer", pd.DataFrame([o]), get_position=["lon", "lat"],
                     get_fill_color=[255, 255, 255], get_radius=30000, radius_min_pixels=6)
     tooltip = {"html": "<b>{city}</b> ({iata})<br/>{country}<br/>{airlines}<br/>"
                        "Полета/седм.: {weekly_txt} · {distance_km} км" + extra_tooltip,
                "style": {"backgroundColor": "#0b1b2c", "color": "white", "fontSize": "13px", "maxWidth": "320px"}}
     zoom = 2.6 if len(f) and f["distance_km"].max() < 4500 else 1.6
-    view = pdk.ViewState(latitude=44, longitude=20, zoom=zoom)
+    view = pdk.ViewState(latitude=47, longitude=12, zoom=zoom)
     st.pydeck_chart(pdk.Deck(layers=[arcs, dots, hub], initial_view_state=view, tooltip=tooltip, map_style="dark"),
                     width="stretch", height=600)
     st.caption("🟠 Европа · 🟢 Турция и Близкия изток · 🟡 Африка · 🟣 Азия. Дебелината на линията показва честотата.")
