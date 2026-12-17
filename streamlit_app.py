@@ -14,5 +14,6 @@ st.sidebar.selectbox("Летище за тръгване", list(ORIGINS), key="o
 pg = st.navigation([
     st.Page("views/scheduled.py", title="Редовни линии", icon="✈️", default=True),
     st.Page("views/charters.py", title="Чартъри", icon="🏝️"),
+    st.Page("views/recommend.py", title="Препоръки", icon="🎯"),
 ])
 pg.run()
